@@ -1,0 +1,162 @@
+[
+  {
+    "id": "undergraduate-registration",
+    "name": "本科新生报到",
+    "category": "入学报到",
+    "target_user": "本科新生",
+    "description": "本科新生到校报到、学院签到、领取材料和完成现场手续。",
+    "keywords": ["报到", "入学", "本科新生", "到校", "签到"],
+    "steps": [
+      {
+        "order": 1,
+        "title": "确认报到时间和校区",
+        "location": "长安校区对应学院报到点",
+        "materials": ["录取通知书", "身份证"],
+        "note": "以当年新生入学指南和学院通知为准。"
+      },
+      {
+        "order": 2,
+        "title": "到学院报到点签到",
+        "location": "所在学院报到点",
+        "materials": ["录取通知书", "身份证", "个人档案等资料"],
+        "note": "不要把证件、钱款交给陌生人代办。"
+      },
+      {
+        "order": 3,
+        "title": "领取入学材料并完成后续手续",
+        "location": "学院或学校指定地点",
+        "materials": ["学校发放材料"],
+        "note": "按学院老师安排完成宿舍、校园卡、体检等事项。"
+      }
+    ],
+    "source_hint": "2025年西安邮电大学新生入学指南"
+  },
+  {
+    "id": "tuition-payment",
+    "name": "学费缴纳",
+    "category": "财务缴费",
+    "target_user": "本科新生",
+    "description": "完成学费、住宿费等入学相关费用缴纳。",
+    "keywords": ["缴费", "学费", "住宿费", "银行卡", "支付"],
+    "steps": [
+      {
+        "order": 1,
+        "title": "查看缴费通知",
+        "location": "学校官方缴费平台或通知渠道",
+        "materials": ["学号或身份证号", "银行卡或线上支付工具"],
+        "note": "只使用学校官方通知中的缴费渠道。"
+      },
+      {
+        "order": 2,
+        "title": "完成线上缴费",
+        "location": "官方缴费系统",
+        "materials": ["支付凭证"],
+        "note": "警惕非官方链接、二维码和代缴费。"
+      },
+      {
+        "order": 3,
+        "title": "保存缴费凭证",
+        "location": "手机或电脑本地",
+        "materials": ["缴费截图或电子票据"],
+        "note": "报到现场如需核验，可出示相关凭证。"
+      }
+    ],
+    "source_hint": "新生入学指南和财务缴费通知"
+  },
+  {
+    "id": "dorm-checkin",
+    "name": "宿舍入住",
+    "category": "住宿生活",
+    "target_user": "新生",
+    "description": "完成宿舍分配查询、入住登记和生活用品准备。",
+    "keywords": ["宿舍", "入住", "床位", "住宿", "公寓"],
+    "steps": [
+      {
+        "order": 1,
+        "title": "查询宿舍分配",
+        "location": "迎新系统或学院通知",
+        "materials": ["学号", "身份证"],
+        "note": "以学校迎新系统或学院最终通知为准。"
+      },
+      {
+        "order": 2,
+        "title": "到宿舍楼办理入住",
+        "location": "对应学生公寓楼",
+        "materials": ["身份证", "录取通知书"],
+        "note": "保管好个人贵重物品。"
+      },
+      {
+        "order": 3,
+        "title": "检查宿舍设施",
+        "location": "宿舍房间",
+        "materials": [],
+        "note": "发现设施问题及时向宿管或学院反馈。"
+      }
+    ],
+    "source_hint": "新生入学指南和宿舍管理通知"
+  },
+  {
+    "id": "campus-card",
+    "name": "校园卡办理",
+    "category": "校园服务",
+    "target_user": "新生",
+    "description": "领取或激活校园卡，用于校内身份识别、消费和通行等场景。",
+    "keywords": ["校园卡", "一卡通", "饭卡", "门禁", "消费"],
+    "steps": [
+      {
+        "order": 1,
+        "title": "确认领取方式",
+        "location": "学院报到点或学校指定地点",
+        "materials": ["身份证", "录取通知书"],
+        "note": "不同年份领取地点可能不同。"
+      },
+      {
+        "order": 2,
+        "title": "领取校园卡",
+        "location": "指定领取点",
+        "materials": ["本人有效证件"],
+        "note": "核对姓名、学号等信息。"
+      },
+      {
+        "order": 3,
+        "title": "充值或绑定相关服务",
+        "location": "校园卡服务渠道",
+        "materials": ["校园卡"],
+        "note": "以学校一卡通或网络信息中心说明为准。"
+      }
+    ],
+    "source_hint": "新生入学指南和校园卡服务通知"
+  },
+  {
+    "id": "campus-network",
+    "name": "校园网办理",
+    "category": "校园服务",
+    "target_user": "新生",
+    "description": "开通校园网账号、连接校园无线或宿舍网络。",
+    "keywords": ["校园网", "网络", "WiFi", "上网", "账号"],
+    "steps": [
+      {
+        "order": 1,
+        "title": "查看网络开通说明",
+        "location": "网络信息中心通知或学校官方渠道",
+        "materials": ["学号", "统一身份认证账号"],
+        "note": "不要使用非官方网络缴费或认证链接。"
+      },
+      {
+        "order": 2,
+        "title": "完成账号认证",
+        "location": "校园网认证页面",
+        "materials": ["统一身份认证账号", "密码"],
+        "note": "首次登录后建议及时修改初始密码。"
+      },
+      {
+        "order": 3,
+        "title": "连接并测试网络",
+        "location": "宿舍、教学楼或图书馆",
+        "materials": ["手机或电脑"],
+        "note": "遇到问题联系网络信息中心或学院辅导员确认。"
+      }
+    ],
+    "source_hint": "网络信息中心说明"
+  }
+]
