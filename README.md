@@ -1,4 +1,4 @@
-# Xiyou Manual: RAG 新生问答与导办系统
+﻿# Xiyou Manual: RAG 新生问答与导办系统
 
 面向西安邮电大学新生的 RAG 智能问答与流程导办系统。项目实现了从官方资料采集、附件解析、语料切分、向量入库、混合检索、DeepSeek 问答、MCP 工具调用到自动化评测的后端闭环，并提供 Vue3 前端管理与演示界面。
 
@@ -29,7 +29,7 @@
 ## 已实现能力
 
 - 官方网页采集、附件识别与下载
-- HTML 正文清洗，PDF/DOCX/XLSX 文本解析
+- HTML 正文清洗，Markdown/PDF/DOCX/XLSX 文本解析
 - PDF 内嵌图片提取，调用 VLM 生成中文图片描述，并写入可检索语料
 - `documents.jsonl`、`corpus.jsonl`、`chunks.jsonl` 自动构建，支持结构感知切分与章节 metadata
 - 阿里云百炼 Embedding 接入，本地 Chroma 持久化入库
@@ -247,3 +247,4 @@ docs/DEMO_FLOW.md           演示流程
 docs/DEMO_QUESTIONS.md      固定面试演示问题
 docs/PROJECT_HIGHLIGHTS.md  项目亮点
 ```
+

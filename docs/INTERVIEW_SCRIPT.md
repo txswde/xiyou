@@ -1,4 +1,4 @@
-# 面试讲解稿
+﻿# 面试讲解稿
 
 ## 1. 项目背景
 
@@ -35,7 +35,7 @@ RAG 问答
 抓取官方页面
 提取正文
 识别并下载附件
-解析 PDF/DOCX/XLSX
+解析 Markdown/PDF/DOCX/XLSX
 清洗文本
 展开 corpus
 切分 chunks
@@ -167,3 +167,4 @@ xiyou_eval_summary：评测摘要
 ```
 
 这样 Agent 不需要直接调用内部 FastAPI 接口，只需要通过 MCP 工具协议就可以使用私有知识库能力。
+

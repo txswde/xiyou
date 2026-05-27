@@ -13,6 +13,8 @@ ATTACHMENT_MARKERS = (
     ".docx",
     ".xls",
     ".xlsx",
+    ".md",
+    ".markdown",
     ".zip",
     "download.jsp",
 )

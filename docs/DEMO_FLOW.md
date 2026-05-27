@@ -1,4 +1,4 @@
-# DEMO 演示流程
+﻿# DEMO 演示流程
 
 ## 1. 启动服务
 
@@ -138,4 +138,5 @@ http://127.0.0.1:5174/
 
 ## 4. 一分钟讲解稿
 
-这个项目面向高校新生咨询场景，但实现方式按企业知识库 RAG 来做。数据从官方网页和附件采集，经过清洗、PDF/DOCX/XLSX 解析、结构感知切分和 Chroma 入库；查询时同时走 Dense、BM25 和关键词召回，再用 RRF 融合、轻量 rerank 和 Cross-Encoder 精排；最终由 DeepSeek 基于引用来源生成答案。为了让系统可维护，我加了 Freshness Skill 判断资料是否过期；为了让效果可验证，我做了评测集，用 source hit、keyword hit、recall@k 和 MRR 评估检索与回答质量。
+这个项目面向高校新生咨询场景，但实现方式按企业知识库 RAG 来做。数据从官方网页和附件采集，经过清洗、Markdown/PDF/DOCX/XLSX 解析、结构感知切分和 Chroma 入库；查询时同时走 Dense、BM25 和关键词召回，再用 RRF 融合、轻量 rerank 和 Cross-Encoder 精排；最终由 DeepSeek 基于引用来源生成答案。为了让系统可维护，我加了 Freshness Skill 判断资料是否过期；为了让效果可验证，我做了评测集，用 source hit、keyword hit、recall@k 和 MRR 评估检索与回答质量。
+

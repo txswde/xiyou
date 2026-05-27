@@ -1,4 +1,4 @@
-# 项目亮点
+﻿# 项目亮点
 
 ## 1. 不是简单聊天框
 
@@ -10,7 +10,7 @@
 
 ## 3. Ingestion 链路完整
 
-支持 HTML 正文提取、PDF/DOCX/XLSX 解析、文本清洗、结构感知 chunk 切分、Embedding 生成与 Chroma 入库。
+支持 HTML 正文提取、Markdown/PDF/DOCX/XLSX 解析、文本清洗、结构感知 chunk 切分、Embedding 生成与 Chroma 入库。
 
 切分策略会优先识别章节编号、业务标题和办理事项，并保留 `section_title`、`section_path` 等 metadata，避免纯字符切分破坏办理流程语义。
 
@@ -37,3 +37,4 @@ PDF 内嵌图片会被提取出来，调用 VLM 生成中文描述，并把图�
 ## 9. 支持 MCP 工具调用
 
 系统提供 MCP Server，把检索、问答、导办、统计和评测摘要封装为 tools，便于外部 AI Agent 接入。
+

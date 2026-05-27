@@ -1,4 +1,4 @@
-# 系统架构
+﻿# 系统架构
 
 ## 项目定位
 
@@ -25,7 +25,7 @@ Vue3 前端
 
 Offline Pipeline
   -> Official web pages and attachments
-  -> HTML/PDF/DOCX/XLSX parsing
+  -> HTML/Markdown/PDF/DOCX/XLSX parsing
   -> PDF image extraction + VLM description
   -> text cleaning
   -> corpus flattening
@@ -168,3 +168,4 @@ data/procedures          结构化导办流程
 data/eval                RAG 评测集
 frontend                 Vue3 前端
 ```
+

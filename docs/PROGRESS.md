@@ -1,4 +1,4 @@
-# 项目进展记录
+﻿# 项目进展记录
 
 更新时间：2026-05-26
 
@@ -18,7 +18,7 @@
 - Retrieval：Dense Retrieval、BM25、领域关键词召回、RRF 融合
 - Rerank：Lightweight Rerank、Cross-Encoder Rerank
 - Agent Integration：LangChain Adapter、MCP Server
-- Document Processing：HTML、PDF、DOCX、XLSX
+- Document Processing：HTML、Markdown、PDF、DOCX、XLSX
 - Multimodal：PDF 图片提取、VLM 图片描述、`image_refs` metadata
 - Freshness：`crawled_at`、`content_hash`、`ttl_days`、fresh/stale/unknown 状态
 - Test：pytest
@@ -343,7 +343,7 @@ npm run build
 推荐描述：
 
 ```text
-面向高校新生入学、学籍、校园网、VPN、资源平台等高频咨询场景，设计并实现一套可追溯 RAG 智能问答与流程导办系统。系统支持官方网页与附件数据采集、PDF/DOCX/XLSX 文档摄取、结构感知切分、混合检索、Cross-Encoder 重排序、DeepSeek 问答生成、MCP 工具调用、查询链路 tracing、Freshness Skill 与自动化评测，并提供 Vue3 前端用于问答、导办和知识库管理。
+面向高校新生入学、学籍、校园网、VPN、资源平台等高频咨询场景，设计并实现一套可追溯 RAG 智能问答与流程导办系统。系统支持官方网页与附件数据采集、Markdown/PDF/DOCX/XLSX 文档摄取、结构感知切分、混合检索、Cross-Encoder 重排序、DeepSeek 问答生成、MCP 工具调用、查询链路 tracing、Freshness Skill 与自动化评测，并提供 Vue3 前端用于问答、导办和知识库管理。
 ```
 
 重点亮点：
@@ -364,3 +364,4 @@ npm run build
 3. 优化评测集中的 expected_source 和同义关键词，减少合理召回被误判为失败的情况。
 4. 在前端引用卡片中展示 `section_title` 和 `section_path`，让结构感知切分效果更直观。
 5. 如需进一步企业化，可增加 ETag / Last-Modified 级别的真实源站新鲜度校验。
+

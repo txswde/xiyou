@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import fitz
@@ -15,6 +16,8 @@ def extract_file_text(path: Path) -> str:
         return extract_docx_text(path)
     if suffix in {".xlsx", ".xls"}:
         return extract_excel_text(path)
+    if suffix in {".md", ".markdown"}:
+        return extract_markdown_text(path)
     return ""
 
 
@@ -44,3 +47,31 @@ def extract_excel_text(path: Path) -> str:
         parts.append(f"[sheet={sheet_name}]")
         parts.append(frame.astype(str).to_csv(index=False))
     return "\n".join(parts)
+
+
+def extract_markdown_text(path: Path) -> str:
+    text = path.read_text(encoding="utf-8", errors="ignore")
+    lines = []
+    in_fence = False
+    for line in text.splitlines():
+        stripped = line.strip()
+        if stripped.startswith("```") or stripped.startswith("~~~"):
+            in_fence = not in_fence
+            continue
+        if in_fence:
+            lines.append(stripped)
+            continue
+        stripped = stripped.lstrip("#").strip()
+        stripped = stripped.lstrip("-*+").strip()
+        stripped = _strip_markdown_links(stripped)
+        if stripped:
+            lines.append(stripped)
+    return "\n".join(lines)
+
+
+def _strip_markdown_links(text: str) -> str:
+    text = re.sub(r"!\[([^\]]*)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", text)
+    text = re.sub(r"`([^`]+)`", r"\1", text)
+    text = text.replace("**", "").replace("__", "").replace("*", "")
+    return text

@@ -181,7 +181,7 @@ def _stable_id(value: str) -> str:
 
 def _guess_suffix(url: str, response: httpx.Response) -> str:
     path = urlparse(url).path.lower()
-    for suffix in (".pdf", ".docx", ".doc", ".xlsx", ".xls", ".zip"):
+    for suffix in (".pdf", ".docx", ".doc", ".xlsx", ".xls", ".md", ".markdown", ".zip"):
         if path.endswith(suffix):
             return suffix
     content_type = response.headers.get("content-type", "").lower()
@@ -191,6 +191,8 @@ def _guess_suffix(url: str, response: httpx.Response) -> str:
         return ".xlsx"
     if "word" in content_type:
         return ".docx"
+    if "markdown" in content_type or "text/plain" in content_type:
+        return ".md"
     return ".bin"
 
 
