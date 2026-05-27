@@ -12,6 +12,7 @@ from backend.app.rag.bm25 import BM25Retriever
 from backend.app.rag.cross_encoder import DashScopeCrossEncoderReranker
 from backend.app.rag.fusion import rrf_fusion
 from backend.app.rag.prompt import build_rag_messages
+from backend.app.rag.query_rewriter import rewrite_query
 from backend.app.rag.reranker import LightweightReranker
 from backend.app.rag.vector_store import ChunkVectorStore
 
@@ -25,15 +26,31 @@ class RagService:
 
     def search(self, query: str, limit: int = 5) -> list[dict[str, Any]]:
         candidate_limit = max(limit * 3, 10)
-        try:
-            vector_results = self.store.search(query=query, limit=candidate_limit)
-        except Exception:
-            vector_results = []
-        for item in vector_results:
-            item["vector_score"] = item.get("score", 0)
-        bm25_results = self.bm25.search(query=query, limit=candidate_limit)
-        keyword_results = _keyword_search(query=query, limit=candidate_limit)
-        fused = rrf_fusion([vector_results, bm25_results, keyword_results], limit=candidate_limit)
+        query_variants = rewrite_query(query)
+        recall_lists = []
+        for variant in query_variants:
+            try:
+                vector_results = self.store.search(query=variant, limit=candidate_limit)
+            except Exception:
+                vector_results = []
+            for item in vector_results:
+                item["vector_score"] = item.get("score", 0)
+                item["query_variant"] = variant
+            recall_lists.append(vector_results)
+
+            bm25_results = self.bm25.search(query=variant, limit=candidate_limit)
+            for item in bm25_results:
+                item["query_variant"] = variant
+            recall_lists.append(bm25_results)
+
+            keyword_results = _keyword_search(query=variant, limit=candidate_limit)
+            for item in keyword_results:
+                item["query_variant"] = variant
+            recall_lists.append(keyword_results)
+
+        fused = rrf_fusion(recall_lists, limit=candidate_limit)
+        for item in fused:
+            item["query_variants"] = query_variants
         lightweight = self.reranker.rerank(query=query, candidates=fused, limit=candidate_limit)
         try:
             results = self.cross_encoder.rerank(query=query, candidates=lightweight, limit=limit)

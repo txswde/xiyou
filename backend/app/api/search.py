@@ -20,6 +20,7 @@ def search(request: SearchRequest) -> SearchResponse:
             "query": request.query,
             "latency_ms": round(now_ms() - start, 2),
             "result_count": len(results),
+            "query_variants": results[0].get("query_variants", []) if results else [],
             "results": [
                 {
                     "id": item.get("id"),
@@ -31,6 +32,7 @@ def search(request: SearchRequest) -> SearchResponse:
                     "rerank_score": item.get("rerank_score"),
                     "cross_encoder_score": item.get("cross_encoder_score"),
                     "cross_encoder_rank": item.get("cross_encoder_rank"),
+                    "query_variant": item.get("query_variant"),
                     "section_path": item.get("metadata", {}).get("section_path"),
                     "freshness": item.get("freshness", {}).get("status"),
                 }
